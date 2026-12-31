@@ -7,6 +7,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
 .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+p, li, dd { text-wrap: pretty; }
 h1, h2, h3 { font-family: var(--round); line-height: 1.12; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); font-weight: 800; letter-spacing: -.02em; }
 h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); font-weight: 750; letter-spacing: -.01em; }
@@ -15,10 +16,11 @@ a { color: var(--link); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
 code { font: .92em ui-monospace, Menlo, monospace; }
 .skip { position: absolute; left: -99rem; }
-.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 3; }
 
-.top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; padding-block: 1.25rem; }
-.top a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
+.top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; padding-block: .75rem; }
+.top a, .actions a:not(.button), footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.top a { color: var(--ink); text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 .top .name { font: 750 1.25rem var(--round); margin-right: auto; }
 
@@ -31,6 +33,7 @@ code { font: .92em ui-monospace, Menlo, monospace; }
 .chapter p { margin-top: 1.25rem; font-size: 1.1875rem; color: #34486f; }
 .chapter h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -.015em; word-spacing: .05em; }
 .chapter .small { font-size: 1rem; }
+.chapter .small a { color: inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
 .actions a:not(.button) { color: inherit; }
 .button { display: inline-block; background: var(--night); color: #fff; font-weight: 650; text-decoration: none; padding: .8rem 1.5rem; border-radius: 1.75rem; }
@@ -39,16 +42,17 @@ code { font: .92em ui-monospace, Menlo, monospace; }
 .gl .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; overflow: hidden; }
 .gl .stage canvas { display: block; width: 100%; height: 100%; }
 .gl .scene { display: none; }
-.gl .chapter { position: relative; z-index: 1; min-height: 150vh; display: grid; align-items: center; }
+.gl .chapter { position: relative; z-index: 1; min-height: 125vh; display: grid; align-items: center; }
 .gl .chapter.first { min-height: 100vh; min-height: 100svh; margin-top: -100vh; margin-top: -100lvh; }
 .gl .chapter .words { padding-block: 5rem 2rem; }
+.gl .first .words:focus-within { opacity: 1 !important; }
 .gl .night .chapter { color: #fff; }
 .gl .night .chapter p { color: #d3ddf0; }
 .gl .night :focus-visible { outline-color: var(--sun); }
 .gl .label { display: block; position: absolute; left: 0; top: 0; color: #fff; font: 650 1.0625rem/1 var(--round); white-space: nowrap; }
-.gl .label::before { content: ""; position: absolute; width: 2.5rem; height: 2px; top: -1px; background: var(--sun); border-radius: 1px; }
-.gl .label { padding-left: 3rem; margin-top: -.5rem; }
-.gl .label::before { left: 0; top: .5rem; }
+.gl .label { margin-top: -.5rem; }
+.gl .label::before { content: ""; position: absolute; top: calc(.5rem - 1px); right: calc(100% + 10px); width: var(--line, 0); height: 2px; background: var(--sun); }
+.gl .label::after { content: ""; position: absolute; top: calc(.5rem - 4px); right: calc(100% + 6px + var(--line, 0px)); width: 8px; height: 8px; border-radius: 50%; background: var(--sun); }
 
 main section { padding-block: clamp(2.75rem, 6vw, 5rem); }
 /* The app: the three windows lie on a pile and spread out while scrolling. */
@@ -107,12 +111,13 @@ pre { background: var(--night); color: #fff; padding: 1rem 1.25rem; border-radiu
   .top a[href*=github] { display: none; }
   .chapter .words { max-width: 34rem; }
   .gl .chapter { align-items: end; }
-  .gl .chapter .words { padding-block: 0 1.75rem; }
-  .gl .chapter:not(.first) .words { padding-bottom: 42vh; }
+  .gl .chapter .words { padding-block: min(38svh, 21rem) 1.75rem; }
+  .gl .chapter:not(.first) { align-items: start; }
+  .gl .chapter:not(.first) > * { position: sticky; top: 52vh; top: 52svh; }
+  .gl .chapter:not(.first) .words { padding-block: 0; }
   .chapter p { font-size: 1.0625rem; margin-top: .75rem; }
   h1 { font-size: 2.25rem; }
-  .gl .label { font-size: .8125rem; padding-left: 1.75rem; }
-  .gl .label::before { width: 1.25rem; }
+  .gl .label { font-size: .8125rem; }
   .split h2 { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
