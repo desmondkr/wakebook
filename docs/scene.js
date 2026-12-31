@@ -22,6 +22,7 @@ const KEYS = [
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch { /* The drawing stays. */ }
 if (renderer && CanvasRenderingContext2D.prototype.roundRect) try { start(); } catch (e) { document.documentElement.classList.remove('gl'); console.error(e); }
+else document.documentElement.classList.remove('gl');
 
 function start() {
   document.documentElement.classList.add('gl');
@@ -211,7 +212,8 @@ function start() {
     picture.needsUpdate = true;
   };
   show(false); panel.onload = () => { show(true); wake(); };
-  panel.src = canvas.dataset.panel;
+  panel.onerror = () => { panel.onerror = null; panel.src = canvas.dataset.panel + '.png'; };
+  panel.src = canvas.dataset.panel + '.avif';
 
   // The sun always faces the viewer and is cut off at the height of the Mac, like in the app icon.
   const horizon = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), sun = new THREE.Group(); scene.add(sun);
@@ -284,7 +286,7 @@ function start() {
       const r = c.getBoundingClientRect(), d = (r.top + r.height / 2 - middle) / r.height;
       if (d < .5) target = clamp(i - d, 0, KEYS.length - 1);
       // The first text is there from the start, the last one leaves with the scene.
-      const seen = i === 0 && d > 0 ? 1 : 1 - clamp((Math.abs(d) - (narrow ? i ? .22 : .06 : .28)) / .14);
+      const seen = (i === 0 && d > 0) || (i === chapters.length - 1 && d < 0) ? 1 : 1 - clamp((Math.abs(d) - (narrow ? i ? .22 : .06 : .28)) / .14);
       c.firstElementChild.style.opacity = seen;
     });
   }
@@ -353,7 +355,7 @@ function start() {
       const [x, y] = spots[n]; l.style.transform = `translate(${edge}px, ${y}px)`; l.style.setProperty('--line', `${Math.max(0, edge - x - 10)}px`);
       l.style.opacity = show; l.style.visibility = show < .02 ? 'hidden' : 'visible';
     });
-    renderer.render(scene, camera);
+    renderer.render(scene, camera); canvas.classList.add('ready');
     if (now !== target && !calm.matches) wake();
   }
   function wake() { if (!frame && visible) frame = requestAnimationFrame(draw); }

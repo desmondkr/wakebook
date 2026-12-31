@@ -2,7 +2,7 @@
 
 **Wakebook is a free, open source menu bar app for macOS that keeps a MacBook awake with the lid closed, without an external display.** It also holds the battery at a level such as 50% and shows what could cut off your remote access. Made for MacBooks that work as a home server or that you reach over SSH, Screen Sharing or Chrome Remote Desktop.
 
-*[Deutsche Fassung](README.de.md)*
+**[Website](https://desmondkr.github.io/wakebook/)** · *[Deutsche Fassung](README.de.md)*
 
 ![Wakebook menu bar app on macOS: battery held at 50% with the lid closed, remote access check, and advanced settings](docs/overview.png)
 
@@ -73,7 +73,7 @@ The installer sets up the background service and the menu bar app. It also adds 
 
 Quit other tools that control charging or sleep first. They would work against each other.
 
-To remove everything and return to the macOS defaults:
+To remove the app, the service and all recorded data, and return to the macOS defaults:
 
 ```bash
 sudo "/Library/Application Support/Wakebook/uninstall.sh"
@@ -113,13 +113,13 @@ Yes, that is what Wakebook is made for. Keep it on the power adapter and in a pl
 
 ### Can I unlock FileVault remotely after a restart?
 
-Yes, since macOS 26, if **Remote Login** is on. This is a macOS feature: connect over SSH with your password, the connection closes, and the Mac finishes starting (see `man apple_ssh_and_filevault`). From outside your home, use a VPN rather than opening the SSH port to the internet.
+Yes, on Apple silicon since macOS 26, if **Remote Login** is on. This is a macOS feature: connect over SSH with your password, the connection closes, and the Mac finishes starting (see `man apple_ssh_and_filevault`). From outside your home, use a VPN rather than opening the SSH port to the internet.
 
 With the lid closed the Mac falls asleep while it waits for the password. On our M1 Air with macOS 27.3.1 on the power adapter, the incoming SSH connection woke it. The first attempt can time out, so try again. We tested this once, after about a minute of sleep, not after hours.
 
 ### Does the display stay on with the lid closed?
 
-Wakebook turns the backlight off with the lid closed and restores it when you open the Mac. The screen stays usable for remote control.
+Wakebook turns the backlight off with the lid closed and restores it when you open the Mac. The menu bar app has to be running for this, so turn on **Open at login**. The screen stays usable for remote control.
 
 ### Does Wakebook collect data?
 
@@ -147,7 +147,7 @@ wakebook diagnose          print a report for bug reports, without personal data
 ## Safety
 
 - **Never put a running Mac in a bag.** On battery, Wakebook by default allows sleep after 30 minutes, below 20% charge, or when the battery gets very warm (5 °C above the heat limit). Until then the Mac keeps running and produces heat.
-- **Restarts.** With FileVault on, someone has to unlock the Mac after a restart, and Wakebook only runs after that. Since macOS 26 this can also be done over SSH, see [below](#can-i-unlock-filevault-remotely-after-a-restart). Try it at home before you rely on it.
+- **Restarts.** With FileVault on, someone has to unlock the Mac after a restart, and Wakebook only runs after that. On Apple silicon, this can also be done over SSH since macOS 26, see [above](#can-i-unlock-filevault-remotely-after-a-restart). Try it at home before you rely on it.
 - **macOS updates** can change the private interface behind the charge limit. If that happens, Wakebook reports an error and keeps the Mac awake as before.
 - The software comes without any warranty.
 

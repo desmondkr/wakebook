@@ -2,7 +2,7 @@
 
 **Wakebook ist eine kostenlose Open-Source-App für die Menüleiste von macOS. Sie hält ein MacBook mit geschlossenem Deckel wach, ohne externen Bildschirm.** Außerdem hält sie den Akku auf einem Stand wie 50 % und zeigt, was den Fernzugriff unterbrechen könnte. Gedacht für MacBooks, die als Heimserver laufen oder per SSH, Bildschirmfreigabe oder Chrome Remote Desktop erreichbar sein sollen.
 
-*[English version](README.md)*
+**[Webseite](https://desmondkr.github.io/wakebook/de/)** · *[English version](README.md)*
 
 ![Wakebook in der Menüleiste von macOS: Akku bei 50 % mit geschlossenem Deckel, Fernzugriff-Check und erweiterte Einstellungen (englische Oberfläche)](docs/overview.png)
 
@@ -67,7 +67,7 @@ Läuft es auf deinem MacBook? [Sag uns Bescheid](https://github.com/desmondkr/wa
 
 Es richtet den Hintergrunddienst und die Menüleisten-App ein, dazu eine sudo-Regel, mit der dein Benutzer nur die Wakebook-Einstellungen ohne Passwort ändern kann. Jedes Paket wird auf Rechnern von GitHub aus diesem Quellcode gebaut.
 
-Beende vorher andere Programme, die Laden oder Schlaf steuern. Alles entfernen:
+Beende vorher andere Programme, die Laden oder Schlaf steuern. App, Dienst und alle aufgezeichneten Daten entfernen:
 
 ```bash
 sudo "/Library/Application Support/Wakebook/uninstall.sh"
@@ -105,7 +105,7 @@ Ja, genau dafür ist Wakebook gedacht. Lass es am Netzteil und stell es so auf, 
 
 ### Kann ich FileVault nach einem Neustart aus der Ferne entsperren?
 
-Ja, seit macOS 26, wenn **Entfernte Anmeldung** eingeschaltet ist. Das ist eine Funktion von macOS: per SSH mit deinem Passwort verbinden, die Verbindung endet, und der Mac startet fertig. Nutze von unterwegs ein VPN, statt den SSH-Port ins Internet zu öffnen.
+Ja, mit Apple-Chip seit macOS 26, wenn **Entfernte Anmeldung** eingeschaltet ist. Das ist eine Funktion von macOS: per SSH mit deinem Passwort verbinden, die Verbindung endet, und der Mac startet fertig. Nutze von unterwegs ein VPN, statt den SSH-Port ins Internet zu öffnen.
 
 Zugeklappt schläft der Mac ein, während er auf das Passwort wartet. Unser M1 Air mit macOS 27.3.1 wurde am Netzteil durch die SSH-Verbindung geweckt. Der erste Versuch kann zu lange dauern, dann hilft ein zweiter. Getestet haben wir das einmal nach rund einer Minute Schlaf, nicht nach Stunden.
 
@@ -116,7 +116,7 @@ Nein. Der Verlauf bleibt 30 Tage auf deinem Mac.
 ## Sicherheit
 
 - **Den laufenden Mac nie in die Tasche stecken.** Im Akkubetrieb erlaubt Wakebook den Schlaf standardmäßig nach 30 Minuten, unter 20 % oder bei sehr warmem Akku. Bis dahin läuft der Mac weiter und wird warm.
-- **Neustart.** Mit FileVault muss der Mac danach entsperrt werden. Seit macOS 26 geht das auch per SSH, wenn „Entfernte Anmeldung“ an ist. Teste das zuerst zu Hause.
+- **Neustart.** Mit FileVault muss der Mac danach entsperrt werden. Mit Apple-Chip geht das seit macOS 26 auch per SSH, wenn „Entfernte Anmeldung“ an ist. Teste das zuerst zu Hause.
 - Die Nutzung erfolgt ohne Gewähr.
 
 Befehle, Aufbau und Hinweise zum Mitmachen stehen in der [englischen Fassung](README.md).

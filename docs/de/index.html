@@ -4,35 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wakebook: MacBook zugeklappt wach halten</title>
-<meta name="description" content="Kostenlose Open-Source-App für die Menüleiste von macOS. Hält ein MacBook zugeklappt wach, ohne externen Bildschirm, begrenzt die Akkuladung und prüft den Fernzugriff.">
+<meta name="description" content="Kostenlose Open-Source-App, die dein MacBook zugeklappt wach hält, ohne externen Bildschirm. Mit Ladelimit und Prüfung für den Fernzugriff.">
 <link rel="canonical" href="https://desmondkr.github.io/wakebook/de/">
 <link rel="alternate" hreflang="en" href="https://desmondkr.github.io/wakebook/">
 <link rel="alternate" hreflang="de" href="https://desmondkr.github.io/wakebook/de/">
 <link rel="alternate" hreflang="x-default" href="https://desmondkr.github.io/wakebook/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Wakebook">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Wakebook: MacBook zugeklappt wach halten">
-<meta property="og:description" content="Kostenlose Open-Source-App für die Menüleiste von macOS. Hält ein MacBook zugeklappt wach, ohne externen Bildschirm, begrenzt die Akkuladung und prüft den Fernzugriff.">
+<meta property="og:description" content="Kostenlose Open-Source-App, die dein MacBook zugeklappt wach hält, ohne externen Bildschirm. Mit Ladelimit und Prüfung für den Fernzugriff.">
 <meta property="og:url" content="https://desmondkr.github.io/wakebook/de/">
-<meta property="og:image" content="https://desmondkr.github.io/wakebook/social-preview.png">
+<meta property="og:image" content="https://desmondkr.github.io/wakebook/social-preview-de.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Wakebook: MacBook zugeklappt wach halten. Daneben das App-Fenster mit dem Akku bei 50 %.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#cfe3f7">
 <link rel="modulepreload" href="../vendor/three.module.min.js">
 <link rel="modulepreload" href="../vendor/three.core.min.js">
 <link rel="icon" type="image/svg+xml" href="../img/icon.svg">
-<link rel="stylesheet" href="../site.css?v=e897cd3c">
-<script type="module" src="../scene.js?v=ce0550ff"></script>
+<link rel="icon" type="image/png" sizes="96x96" href="../img/icon-96.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css?v=7ce377b3">
+<script>
+  // Reserve the space for the 3D scene before the first paint, so nothing jumps. Without WebGL the drawing stays.
+  try { if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('gl'); } catch {}
+</script>
+<script type="module" src="../scene.js?v=f3c0d91b" onerror="document.documentElement.classList.remove('gl')"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "Wakebook",
- "description": "Kostenlose Open-Source-App für die Menüleiste von macOS. Hält ein MacBook zugeklappt wach, ohne externen Bildschirm, begrenzt die Akkuladung und prüft den Fernzugriff.",
+ "description": "Kostenlose Open-Source-App, die dein MacBook zugeklappt wach hält, ohne externen Bildschirm. Mit Ladelimit und Prüfung für den Fernzugriff.",
  "operatingSystem": "macOS 14 or later",
  "applicationCategory": "UtilitiesApplication",
  "inLanguage": "de",
  "url": "https://desmondkr.github.io/wakebook/de/",
  "downloadUrl": "https://github.com/desmondkr/wakebook/releases/latest",
  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+ "image": "https://desmondkr.github.io/wakebook/social-preview-de.png",
+ "screenshot": "https://desmondkr.github.io/wakebook/img/overview-de.png",
+ "author": {
+  "@type": "Person",
+  "name": "desmondkr",
+  "url": "https://github.com/desmondkr"
+ },
+ "sameAs": "https://github.com/desmondkr/wakebook",
  "offers": {
   "@type": "Offer",
   "price": "0",
@@ -45,15 +65,17 @@
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="wrap top">
   <a class="name" href="#main">Wakebook</a>
-  <a href="#install">Installieren</a>
-  <a href="#questions">Fragen</a>
-  <a href="https://github.com/desmondkr/wakebook">GitHub</a>
-  <a href="../" hreflang="en" lang="en">English</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#install">Installieren</a>
+    <a href="#questions">Fragen</a>
+    <a class="hub" href="https://github.com/desmondkr/wakebook">GitHub</a>
+    <a href="../" hreflang="en" lang="en">English</a>
+  </nav>
 </header>
 <main id="main">
 <div class="story">
   <div class="stage">
-    <canvas data-panel="../img/overview-de.png" role="img" aria-label="Ein MacBook, das beim Scrollen zuklappt, einschläft, wieder aufwacht und sich in seine Teile zerlegt."></canvas>
+    <canvas data-panel="../img/overview-de" role="img" aria-label="Ein MacBook, das beim Scrollen zuklappt, einschläft, wieder aufwacht und sich in seine Teile zerlegt."></canvas>
     <svg class="scene" viewBox="0 0 800 390" role="img" aria-label="Ein MacBook, das beim Scrollen zuklappt, einschläft, wieder aufwacht und sich in seine Teile zerlegt.">
       <clipPath id="horizon"><rect width="800" height="307"/></clipPath>
       <g clip-path="url(#horizon)">
@@ -93,7 +115,7 @@
   <section class="chapter"><div class="wrap"><div class="words">
     <h2>Akku bei 50 % statt 100 %</h2>
     <p>Ein immer voller Akku altert schneller. Wakebook hält jeden Stand von 20 bis 95 %. Das eingebaute Limit von macOS beginnt bei 80 %.</p>
-    <p>Wird der Akku warm, pausiert das Laden. Das Ladelimit braucht macOS 27 und einen Apple-Chip.</p>
+    <p>Wird der Akku warm, pausiert das Laden. Das Ladelimit braucht macOS 27 und einen Apple-Chip.</p>
   </div></div></section>
   <section class="chapter"><div class="wrap"><div class="words">
     <h2>Wach, egal was sonst läuft</h2>
@@ -101,7 +123,7 @@
   </div></div></section>
   <section class="chapter"><div class="wrap"><div class="words">
     <h2>WLAN, das zurückfindet</h2>
-    <p>Ist der Mac 3 Minuten offline, schaltet Wakebook das WLAN aus und wieder ein. Hast du es selbst ausgeschaltet, bleibt es aus.</p>
+    <p>Hat der Mac am Netzteil 3 Minuten lang keine Netzwerkverbindung, schaltet Wakebook das WLAN aus und wieder ein. Hast du es selbst ausgeschaltet, bleibt es aus.</p>
   </div></div></section>
 </div>
 <section class="app">
@@ -109,87 +131,127 @@
     <h2>Alles in der Menüleiste</h2>
     <div class="fan">
       <figure>
-        <img src="../img/remote-de.png" width="350" height="463" alt="Fernzugriff-Check mit grünen Haken für Schlaf, Strom, Netzwerk und Fernzugriff sowie Hinweisen zu Neustart und Updates" loading="lazy">
+        <picture><source type="image/avif" srcset="../img/remote-de.avif"><img src="../img/remote-de.png" width="350" height="463" alt="Fernzugriff-Check mit grünen Haken für Schlaf, Strom, Netzwerk und Fernzugriff sowie Hinweisen zu Neustart und Updates" loading="lazy"></picture>
         <figcaption><h3>Vor der Abreise prüfen</h3><p>Sieh, was den Zugriff unterbrechen könnte, auch Neustart, FileVault und macOS-Updates.</p></figcaption>
       </figure>
       <figure>
-        <img src="../img/overview-de.png" width="350" height="479" alt="Übersicht von Wakebook: Akku bei 50 %, bleibt zugeklappt wach, Ladelimit 50 %" loading="lazy">
-        <figcaption><h3>Voll, wenn du ihn brauchst</h3><p><strong>Einmal voll laden</strong> füllt den Akku und kehrt nach dem Abstecken zu deinem Wert zurück.</p></figcaption>
+        <picture><source type="image/avif" srcset="../img/overview-de.avif"><img src="../img/overview-de.png" width="350" height="479" alt="Übersicht von Wakebook: Akku bei 50 %, bleibt zugeklappt wach, Ladelimit 50 %" loading="lazy"></picture>
+        <figcaption><h3>Voll, wenn du ihn brauchst</h3><p><strong>Einmal voll laden</strong> füllt den Akku und kehrt nach dem Abstecken oder nach 24 Stunden zu deinem Wert zurück.</p></figcaption>
       </figure>
       <figure>
-        <img src="../img/history-de.png" width="350" height="339" alt="Verlauf mit Akkukurve und Ereignissen wie Netzteil getrennt und verbunden" loading="lazy">
-        <figcaption><h3>Danach nachsehen</h3><p>Akku, Stromausfälle, Netzwerkabbrüche und Hitze der letzten 30 Tage, nur auf deinem Mac gespeichert.</p></figcaption>
+        <picture><source type="image/avif" srcset="../img/history-de.avif"><img src="../img/history-de.png" width="350" height="339" alt="Verlauf mit Akkukurve und Ereignissen wie Netzteil getrennt und verbunden" loading="lazy"></picture>
+        <figcaption><h3>Danach nachsehen</h3><p>Akku, Stromausfälle, Netzwerkabbrüche und Hitze. Die App zeigt die letzten 3 Tage, gespeichert werden 30, nur auf deinem Mac.</p></figcaption>
       </figure>
     </div>
   </div>
 </section>
-<section class="tint" id="compatibility">
+<section id="compatibility">
   <div class="wrap">
     <h2>Getestet mit</h2>
-    <p class="note">Eine frühe Version. Im Alltag bisher auf einem MacBook Air M1 im Einsatz.</p>
+    <p class="note">Wakebook lässt sich auf jedem Mac ab macOS 14 installieren. Es ist eine frühe Version: Zugeklappt lief sie bisher nur auf einem MacBook Air M1. Probiere es zuerst zu Hause aus.</p>
     <dl class="tested">
-      <div><dt>Installation, Dienst und App</dt><dd>macOS 15, 26 und 27, für jede Version geprüft. macOS 14 in einer virtuellen Maschine.</dd></div>
-      <div><dt>Zugeklappt im echten Einsatz</dt><dd>MacBook Air M1 mit macOS 27.</dd></div>
-      <div><dt>Ladelimit</dt><dd>MacBook Air M1 mit macOS 27. Es braucht macOS 27 und einen Apple-Chip, auf anderen Macs blendet Wakebook es aus.</dd></div>
+      <div><dt>Installation, Dienst und App</dt><dd>macOS 15, 26 und 27, vor jeder Veröffentlichung von Wakebook geprüft. macOS 14 in einer virtuellen Maschine.</dd></div>
+      <div><dt>Zugeklappt im echten Einsatz</dt><dd>MacBook Air M1 mit macOS 27.</dd></div>
+      <div><dt>Ladelimit</dt><dd>MacBook Air M1 mit macOS 27. Es braucht macOS 27 und einen Apple-Chip, auf anderen Macs blendet Wakebook es aus.</dd></div>
     </dl>
     <details>
-      <summary>Was noch offen ist</summary>
+      <summary>Was noch nicht getestet ist</summary>
       <ul>
-        <li>Zugeklappt auf anderen MacBooks und mit macOS 14 bis 26</li>
-        <li>macOS 14 auf Intel</li>
+        <li>Zugeklappt auf anderen MacBooks und mit macOS 14 bis 26</li>
+        <li>macOS 14 auf Intel</li>
         <li>WLAN-Wiederherstellung bei einem echten Ausfall und Hitzeschutz bei heißem Akku, beides bisher nur simuliert</li>
       </ul>
       <p>Läuft es auf deinem MacBook? <a href="https://github.com/desmondkr/wakebook/issues">Sag uns Bescheid</a>.</p>
     </details>
   </div>
 </section>
-<section id="install">
+<section class="tint" id="install">
   <div class="wrap split">
     <h2>Wakebook installieren</h2>
     <div class="body">
-      <ol class="steps" style="margin-top:0">
-        <li>Lade die <code>.pkg</code>-Datei aus der <a href="https://github.com/desmondkr/wakebook/releases/latest">neuesten Version</a> und öffne sie. macOS blockiert sie zuerst, weil sie nicht mit einem kostenpflichtigen Apple-Entwicklerkonto signiert ist.</li>
-        <li>Öffne <strong>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</strong>, scrolle nach unten und klicke auf <strong>Dennoch öffnen</strong>.</li>
-        <li>Folge dem Installationsprogramm. Danach steht Wakebook in der Menüleiste und ist einsatzbereit.</li>
+      <p>Beende zuerst andere Programme, die Laden oder Schlaf steuern.</p>
+      <p><a class="button" href="https://github.com/desmondkr/wakebook/releases/latest">Für macOS laden</a></p>
+      <ol class="steps" role="list">
+        <li>Lade die <code>.pkg</code>-Datei, sie steht unter <strong>Assets</strong>, und öffne sie. macOS meldet, dass es die Datei nicht prüfen kann, weil sie nicht mit einem kostenpflichtigen Apple-Entwicklerkonto signiert ist. Klicke auf <strong>Fertig</strong>, nicht auf <strong>In den Papierkorb bewegen</strong>.</li>
+        <li>Öffne <strong>Systemeinstellungen &gt; Datenschutz &amp; Sicherheit</strong>, scrolle nach unten und klicke auf <strong>Dennoch öffnen</strong>. Bestätige die zweite Warnung und gib dein Passwort ein, falls es verlangt wird. Die Taste fehlt? Öffne die Datei zuerst noch einmal. <a href="https://support.apple.com/de-de/102445">Anleitung von Apple</a></li>
+        <li>Folge dem Installationsprogramm. Danach steht Wakebook in der Menüleiste und hält den Mac auch zugeklappt wach. Schalte <strong>Beim Anmelden öffnen</strong> ein, damit die App auch nach einem Neustart da ist.</li>
       </ol>
-      <p>Beende vorher andere Programme, die Laden oder Schlaf steuern. Jedes Paket wird auf Rechnern von GitHub aus dem öffentlichen Quellcode gebaut. Du kannst Wakebook auch <a href="https://github.com/desmondkr/wakebook/blob/main/README.de.md#selbst-bauen">selbst bauen</a>.</p>
+      <p>Mit macOS 27 und Apple-Chip hält Wakebook außerdem den Akku bei 50 %. Ist er voller, entlädt er sich zuerst bis dahin, auch am Netzteil. Ändern kannst du das unter <strong>Erweiterte Einstellungen</strong>.</p>
+      <p>Jedes Paket wird auf Rechnern von GitHub aus dem öffentlichen Quellcode gebaut. Du kannst Wakebook auch <a href="https://github.com/desmondkr/wakebook/blob/main/README.de.md#selbst-bauen">selbst bauen</a>.</p>
       <h3>Wakebook entfernen</h3>
-      <p>Dieser Befehl entfernt alles und stellt die Voreinstellungen von macOS wieder her:</p>
+      <p>Öffne das <strong>Terminal</strong> (Befehlstaste und Leertaste drücken, „Terminal“ eingeben), füge diese Zeile ein und drücke die Eingabetaste. Gib dann dein Mac-Passwort ein. Beim Tippen erscheint nichts, das ist normal.</p>
       <pre><code>sudo "/Library/Application Support/Wakebook/uninstall.sh"</code></pre>
+      <p>Das entfernt App, Hintergrunddienst, deine Einstellungen und den Verlauf und stellt Schlaf und Laden auf die Voreinstellungen von macOS zurück. Nur eine kleine Einstellungsdatei bleibt in deinem Benutzerordner. Die App in den Papierkorb zu legen reicht nicht, weil der Dienst dann weiterläuft.</p>
     </div>
   </div>
 </section>
-<section class="tint" id="questions">
+<section id="questions">
   <div class="wrap split">
     <h2>Fragen und Antworten</h2>
-    <div class="body">
-      <h3>Warum reicht <code>caffeinate</code> nicht?</h3>
-      <p>Es hält einen unbenutzten Mac wach. Beim Zuklappen schläft ein MacBook ohne externen Bildschirm trotzdem ein. Wakebook nutzt stattdessen denselben Schalter wie <code>pmset disablesleep</code> und stellt ihn wieder her, wenn ein anderes Programm ihn ändert.</p>
-      <h3>Darf das laufende MacBook in die Tasche?</h3>
-      <p>Nein. Es läuft weiter und wird warm. Im Akkubetrieb erlaubt Wakebook den Schlaf standardmäßig nach 30 Minuten, unter 20 % oder bei sehr warmem Akku. Verlass dich in der Tasche nicht darauf.</p>
-      <h3>Kann ich FileVault nach einem Neustart aus der Ferne entsperren?</h3>
-      <p>Ja, seit macOS 26, wenn <strong>Entfernte Anmeldung</strong> eingeschaltet ist. Verbinde dich per SSH mit deinem Passwort, dann startet der Mac fertig. Nutze ein VPN, statt den SSH-Port ins Internet zu öffnen, und probiere es zuerst zu Hause.</p>
-      <h3>Bleibt das Display an?</h3>
-      <p>Wakebook schaltet zugeklappt die Beleuchtung aus und beim Aufklappen wieder ein. Bei der Fernsteuerung siehst du weiterhin ein Bild.</p>
-      <h3>Was darf der Hintergrunddienst?</h3>
-      <p>Er läuft mit Administratorrechten, weil macOS sie für den Schlafschalter verlangt. Dein Benutzer darf ohne Passwort nur die Einstellungen von Wakebook ändern, sonst nichts. Der <a href="https://github.com/desmondkr/wakebook">Quellcode</a> ist offen.</p>
-      <h3>Was kostet es?</h3>
-      <p>Nichts. Wakebook ist Open Source unter der GPL. Die Nutzung erfolgt ohne Gewähr.</p>
+    <div class="body faq">
+      <details open>
+        <summary><h3>Wie bleibt mein MacBook zugeklappt an, ohne externen Bildschirm?</h3></summary>
+        <p>Installiere Wakebook und lass <strong>Wach halten</strong> auf <strong>Auch zugeklappt</strong>, der Voreinstellung. Am Netzteil läuft der Mac dann nach dem Zuklappen weiter. Das ist wie der Clamshell-Modus, aber ohne Bildschirm, Tastatur oder Adapter-Attrappe.</p>
+      </details>
+      <details>
+        <summary><h3>Ist Wakebook sicher?</h3></summary>
+        <p>Apple hat dieses Paket nicht geprüft. Der <a href="https://github.com/desmondkr/wakebook">Quellcode</a> ist öffentlich, und Wakebook sendet keine Daten. Der Hintergrunddienst läuft mit Administratorrechten, weil macOS sie für den Schlafschalter verlangt. Dein Benutzer darf ohne Passwort nur die Einstellungen von Wakebook ändern, sonst nichts.</p>
+      </details>
+      <details>
+        <summary><h3>Darf das laufende MacBook in die Tasche?</h3></summary>
+        <p>Nein. Es läuft weiter und wird warm. Im Akkubetrieb erlaubt Wakebook den Schlaf standardmäßig nach 30 Minuten, unter 20 % oder bei sehr warmem Akku. Verlass dich in der Tasche nicht darauf.</p>
+      </details>
+      <details>
+        <summary><h3>Wie schalte ich es aus?</h3></summary>
+        <p>Wähle unter <strong>Wach halten</strong> die Option <strong>Aus</strong>. <strong>Beenden</strong> schließt nur die Menüleisten-App. Der Hintergrunddienst läuft weiter und hält den Mac wach.</p>
+      </details>
+      <details>
+        <summary><h3>Kann ich den Akku auf 50 % oder 60 % begrenzen?</h3></summary>
+        <p>Ja, mit macOS 27 und Apple-Chip auf jeden Wert von 20 bis 95 %. Das eingebaute Limit von macOS beginnt bei 80 %.</p>
+      </details>
+      <details>
+        <summary><h3>Kann ich ein MacBook als Heimserver nutzen?</h3></summary>
+        <p>Ja, genau dafür ist Wakebook gedacht. Lass es am Netzteil und stell es so auf, dass Luft herankommt. Der Fernzugriff-Check zeigt, ob SSH, Bildschirmfreigabe und ähnliche Programme bereit sind.</p>
+      </details>
+      <details>
+        <summary><h3>Kann ich FileVault nach einem Neustart aus der Ferne entsperren?</h3></summary>
+        <p>Ja, mit Apple-Chip seit macOS 26, wenn <strong>Entfernte Anmeldung</strong> eingeschaltet ist. Verbinde dich per SSH mit deinem Passwort, dann startet der Mac fertig. Zugeklappt schläft er dabei eventuell schon, und der erste Versuch kann zu lange dauern. Dann hilft ein zweiter. Getestet haben wir das erst einmal, nach kurzem Schlaf. Nutze ein VPN, statt den SSH-Port ins Internet zu öffnen, und probiere es zuerst zu Hause.</p>
+      </details>
+      <details>
+        <summary><h3>Bleibt das Display an?</h3></summary>
+        <p>Wakebook schaltet zugeklappt die Beleuchtung aus und beim Aufklappen wieder ein. Dafür muss die Menüleisten-App laufen. Bei der Fernsteuerung siehst du weiterhin ein Bild.</p>
+      </details>
+      <details>
+        <summary><h3>Warum reicht <code>caffeinate</code> nicht?</h3></summary>
+        <p>Es hält einen unbenutzten Mac wach. Beim Zuklappen schläft ein MacBook ohne externen Bildschirm trotzdem ein. Wakebook nutzt stattdessen denselben Schalter wie <code>pmset disablesleep</code> und stellt ihn wieder her, wenn ein anderes Programm ihn ändert.</p>
+      </details>
+      <details>
+        <summary><h3>Wie aktualisiere ich es?</h3></summary>
+        <p>Installiere das <a href="https://github.com/desmondkr/wakebook/releases/latest">neueste Paket</a> über das alte. Deine Einstellungen bleiben. Wakebook sucht nicht selbst nach Updates.</p>
+      </details>
+      <details>
+        <summary><h3>Was, wenn etwas nicht funktioniert?</h3></summary>
+        <p>Klicke in den erweiterten Einstellungen auf <strong>Diagnose kopieren</strong> und füge das Ergebnis in eine <a href="https://github.com/desmondkr/wakebook/issues">Problemmeldung</a> ein. Dafür brauchst du ein kostenloses GitHub-Konto. Die Diagnose enthält keine Namen, Adressen oder Netzwerknamen.</p>
+      </details>
+      <details>
+        <summary><h3>Was kostet es?</h3></summary>
+        <p>Nichts. Wakebook ist Open Source unter der GPL. Es gibt keine Gewährleistung, soweit das Gesetz das zulässt.</p>
+      </details>
     </div>
   </div>
 </section>
 </main>
 <footer>
   <div class="wrap">
-    <nav aria-label="Links">
+    <nav aria-label="Projekt">
       <a href="https://github.com/desmondkr/wakebook">Quellcode</a>
       <a href="https://github.com/desmondkr/wakebook/blob/main/CHANGELOG.md">Änderungen (englisch)</a>
       <a href="https://github.com/desmondkr/wakebook/issues">Problem melden</a>
       <a href="https://github.com/desmondkr/wakebook/blob/main/SECURITY.md">Sicherheit (englisch)</a>
       <a href="https://github.com/desmondkr/wakebook/blob/main/LICENSE">GPL-3.0-or-later</a>
     </nav>
-    <p>Diese Seite setzt keine Cookies und misst keine Zugriffe. Sie liegt bei GitHub, siehe die <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> (englisch).</p>
-    <p>Copyright © 2026 desmondkr. Mac, MacBook und macOS sind Marken von Apple Inc. Wakebook steht in keiner Verbindung zu Apple.</p>
+    <p>Diese Webseite setzt keine Cookies und misst keine Zugriffe. <a href="datenschutz.html">Datenschutz</a></p>
+    <p>Copyright © 2026 desmondkr. Mac, MacBook und macOS sind Marken von Apple Inc., eingetragen in den USA und anderen Ländern und Regionen. Wakebook ist ein unabhängiges Projekt und wurde von Apple weder autorisiert noch gesponsert oder anderweitig genehmigt. Das gezeigte Notebook ist eine eigene Zeichnung, dargestellt mit three.js (<a href="../vendor/three-LICENSE.txt">MIT-Lizenz</a>).</p>
   </div>
 </footer>
 </body>
