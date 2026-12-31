@@ -125,20 +125,22 @@
 </section>
 <section class="tint" id="compatibility">
   <div class="wrap">
-    <h2>Was getestet ist</h2>
-    <div class="table" tabindex="0" role="region" aria-label="Was getestet ist">
-    <table>
-      <thead><tr><th scope="col">macOS</th><th scope="col">Chip</th><th scope="col">Dienst und App</th><th scope="col">Zugeklappt auf echtem MacBook</th><th scope="col">Ladelimit</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">27</th><td>Apple-Chip</td><td>getestet</td><td>getestet auf einem MacBook Air M1</td><td>getestet auf einem MacBook Air M1</td></tr>
-        <tr><th scope="row">26</th><td>Apple-Chip, Intel</td><td>getestet</td><td>noch nicht getestet</td><td>nicht verfügbar</td></tr>
-        <tr><th scope="row">15</th><td>Apple-Chip, Intel</td><td>getestet</td><td>noch nicht getestet</td><td>nicht verfügbar</td></tr>
-        <tr><th scope="row">14</th><td>Apple-Chip</td><td>in virtueller Maschine getestet</td><td>noch nicht getestet</td><td>nicht verfügbar</td></tr>
-        <tr><th scope="row">14</th><td>Intel</td><td>noch nicht getestet</td><td>noch nicht getestet</td><td>nicht verfügbar</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="note">Das ist eine frühe Version, bisher auf einem echten MacBook im Einsatz. WLAN-Wiederherstellung und Hitzeschutz sind nur simuliert getestet. <a href="https://github.com/desmondkr/wakebook/issues">Rückmeldungen zu anderen Modellen</a> sind sehr willkommen.</p>
+    <h2>Getestet mit</h2>
+    <p class="note">Eine frühe Version. Im Alltag bisher auf einem MacBook Air M1 im Einsatz.</p>
+    <dl class="tested">
+      <div><dt>Installation, Dienst und App</dt><dd>macOS 15, 26 und 27, für jede Version geprüft. macOS 14 in einer virtuellen Maschine.</dd></div>
+      <div><dt>Zugeklappt im echten Einsatz</dt><dd>MacBook Air M1 mit macOS 27.</dd></div>
+      <div><dt>Ladelimit</dt><dd>MacBook Air M1 mit macOS 27. Es braucht macOS 27 und einen Apple-Chip, auf anderen Macs blendet Wakebook es aus.</dd></div>
+    </dl>
+    <details>
+      <summary>Was noch offen ist</summary>
+      <ul>
+        <li>Zugeklappt auf anderen MacBooks und mit macOS 14 bis 26</li>
+        <li>macOS 14 auf Intel</li>
+        <li>WLAN-Wiederherstellung bei einem echten Ausfall und Hitzeschutz bei heißem Akku, beides bisher nur simuliert</li>
+      </ul>
+      <p>Läuft es auf deinem MacBook? <a href="https://github.com/desmondkr/wakebook/issues">Sag uns Bescheid</a>.</p>
+    </details>
   </div>
 </section>
 <section id="install">

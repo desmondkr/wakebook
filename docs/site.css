@@ -73,11 +73,13 @@ figcaption p { margin-top: .4rem; }
 @keyframes appear { from { opacity: 0; } }
 
 .tint { background: #eef4fb; }
-.table { overflow-x: auto; margin-top: 1.5rem; }
-table { border-collapse: collapse; width: 100%; min-width: 38rem; text-align: left; }
-th, td { padding: .7rem 1rem .7rem 0; vertical-align: top; }
-thead th { color: var(--soft); font-weight: 600; }
-tbody tr { border-top: 1px solid #c9d6e8; }
+.tested { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+.tested dt { font: 700 1.1875rem/1.3 var(--round); }
+.tested dd { margin: .4rem 0 0; }
+details { margin-top: 2rem; max-width: 46rem; }
+summary { cursor: pointer; font-weight: 650; padding-block: .25rem; width: fit-content; }
+details ul { margin-top: .5rem; padding-left: 1.2rem; }
+details p { margin-top: .75rem; }
 .note { margin-top: 1.25rem; max-width: 46rem; color: var(--soft); }
 ol.steps { margin-top: 1.5rem; padding-left: 1.4rem; max-width: 44rem; }
 ol.steps li { padding-left: .5rem; }
@@ -98,6 +100,7 @@ pre { background: var(--night); color: #fff; padding: 1rem 1.25rem; border-radiu
 
 @media (max-width: 52rem) {
   .split { grid-template-columns: minmax(0, 1fr); }
+  .tested { grid-template-columns: minmax(0, 1fr); }
   .fan { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
   figure { grid-row: auto; grid-template-rows: auto; }
   .top { gap: .25rem 1.1rem; font-size: .9375rem; }

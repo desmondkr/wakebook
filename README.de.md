@@ -6,7 +6,7 @@
 
 ![Wakebook in der Menüleiste von macOS: Akku bei 50 % mit geschlossenem Deckel, Fernzugriff-Check und erweiterte Einstellungen (englische Oberfläche)](docs/overview.png)
 
-> **Frühe Version.** Bisher auf einem echten MacBook im Einsatz: MacBook Air M1 mit macOS 27. WLAN-Wiederherstellung und Hitzeschutz sind nur simuliert getestet, nicht bei einem echten Ausfall oder mit heißem Akku. Rückmeldungen zu anderen Modellen sind sehr willkommen.
+> **Frühe Version.** Im Alltag bisher auf einem MacBook Air M1 mit macOS 27 im Einsatz. Das Ladelimit braucht macOS 27 und einen Apple-Chip. Siehe [was getestet ist](#kompatibilität).
 
 ## Warum
 
@@ -36,15 +36,28 @@ Wakebook sendet keine Daten.
 
 ## Kompatibilität
 
-| macOS | Chip | Dienst und App | Zugeklappt auf echtem MacBook | Ladelimit |
-|---|---|---|---|---|
-| 27 | Apple-Chip | getestet | getestet (M1 Air, 27.2 und 27.3.1) | getestet (M1 Air, 27.2 und 27.3.1) |
-| 26 | Apple-Chip, Intel | getestet | noch nicht getestet | nicht verfügbar |
-| 15 | Apple-Chip, Intel | getestet | noch nicht getestet | nicht verfügbar |
-| 14 | Apple-Chip | in virtueller Maschine getestet | noch nicht getestet | nicht verfügbar |
-| 14 | Intel | noch nicht getestet | noch nicht getestet | nicht verfügbar |
+Wakebook läuft ab macOS 14 auf Apple-Chips und Intel.
 
-„Dienst und App“ steht für eine echte Installation mit anschließender Prüfung. Mit macOS 15, 26 und 27 läuft sie für jede Version auf Rechnern von GitHub, und ein Paket erscheint nur, wenn es besteht. macOS 14.8 hat sie mit Version 0.2.0 in einer virtuellen Maschine bestanden. Diese haben weder Deckel noch Akku.
+| Getestet | Mit |
+|---|---|
+| Installation, Dienst und App | macOS 15, 26 und 27 mit Apple-Chip, macOS 15 und 26 mit Intel, macOS 14 mit Apple-Chip in einer virtuellen Maschine |
+| Zugeklappt im echten Einsatz | MacBook Air M1 mit macOS 27.2 und 27.3.1 |
+| Ladelimit | MacBook Air M1 mit macOS 27.2 und 27.3.1 |
+
+Die erste Zeile ist eine echte Installation mit anschließender Prüfung, die für jede Version auf Rechnern von GitHub läuft. Ein Paket erscheint nur, wenn es besteht. macOS 14 wurde mit Version 0.2.0 geprüft.
+
+Das Ladelimit nutzt eine private Schnittstelle von macOS, die nur mit macOS 27 geprüft ist. Auf anderen Versionen blendet Wakebook es aus.
+
+<details>
+<summary>Was noch offen ist</summary>
+
+- Zugeklappt auf anderen MacBooks und mit macOS 14 bis 26. Die Rechner von GitHub haben weder Deckel noch Akku.
+- macOS 14 auf Intel.
+- WLAN-Wiederherstellung bei einem echten Ausfall und Hitzeschutz bei heißem Akku. Beides ist bisher nur simuliert getestet.
+
+Läuft es auf deinem MacBook? [Sag uns Bescheid](https://github.com/desmondkr/wakebook/issues).
+
+</details>
 
 ## Installation
 

@@ -6,7 +6,7 @@
 
 ![Wakebook menu bar app on macOS: battery held at 50% with the lid closed, remote access check, and advanced settings](docs/overview.png)
 
-> **Early version.** Used on one real MacBook so far: a MacBook Air M1 with macOS 27. Wi-Fi recovery and heat protection have only been tested in simulation, not in a real outage or with a hot battery. Reports from other models are very welcome.
+> **Early version.** In everyday use so far on a MacBook Air M1 with macOS 27. The charge limit needs macOS 27 and Apple silicon. See [what has been tested](#compatibility).
 
 [Features](#features) · [Compatibility](#compatibility) · [Install](#install) · [Questions and answers](#questions-and-answers) · [Command line](#command-line) · [Safety](#safety)
 
@@ -40,17 +40,28 @@ Wakebook sends no data anywhere.
 
 ## Compatibility
 
-| macOS | Chip | Service and app | Closed lid on a real MacBook | Charge limit |
-|---|---|---|---|---|
-| 27 | Apple silicon | tested | tested (M1 Air, 27.2 and 27.3.1) | tested (M1 Air, 27.2 and 27.3.1) |
-| 26 | Apple silicon, Intel | tested | not yet tested | not available |
-| 15 | Apple silicon, Intel | tested | not yet tested | not available |
-| 14 | Apple silicon | tested in a virtual machine | not yet tested | not available |
-| 14 | Intel | not yet tested | not yet tested | not available |
+Wakebook runs on macOS 14 or later, on Apple silicon and Intel.
 
-"Service and app" means a real installation that has to block sleep, undo changes by other programs, restart after a crash, start the app and remove itself cleanly. On macOS 15, 26 and 27, GitHub's machines run it for every release, and a package is only published if it passes. macOS 14.8 passed it in a virtual machine with version 0.2.0. Those machines have no lid and no battery, so reports from real MacBooks are needed for the rest.
+| Tested | On |
+|---|---|
+| Installation, service and app | macOS 15, 26 and 27 on Apple silicon, macOS 15 and 26 on Intel, macOS 14 on Apple silicon in a virtual machine |
+| Lid closed, in real use | MacBook Air M1 with macOS 27.2 and 27.3.1 |
+| Charge limit | MacBook Air M1 with macOS 27.2 and 27.3.1 |
+
+The first row is a real installation on GitHub's machines that runs for every release: it has to block sleep, undo changes by other programs, restart after a crash, start the app and remove itself cleanly. A package is only published if it passes. The macOS 14 test was done with version 0.2.0.
 
 The charge limit relies on a private macOS interface that has only been verified on macOS 27. On other versions Wakebook hides it.
+
+<details>
+<summary>What is still open</summary>
+
+- Lid closed on other MacBooks and on macOS 14 to 26. GitHub's machines have no lid and no battery.
+- macOS 14 on Intel.
+- Wi-Fi recovery in a real outage and heat protection with a hot battery. Both have only been tested in simulation.
+
+Does it work on your MacBook? [Let us know](https://github.com/desmondkr/wakebook/issues).
+
+</details>
 
 ## Install
 

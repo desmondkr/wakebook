@@ -125,20 +125,22 @@
 </section>
 <section class="tint" id="compatibility">
   <div class="wrap">
-    <h2>What has been tested</h2>
-    <div class="table" tabindex="0" role="region" aria-label="What has been tested">
-    <table>
-      <thead><tr><th scope="col">macOS</th><th scope="col">Chip</th><th scope="col">Service and app</th><th scope="col">Closed lid on a real MacBook</th><th scope="col">Charge limit</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">27</th><td>Apple silicon</td><td>tested</td><td>tested on a MacBook Air M1</td><td>tested on a MacBook Air M1</td></tr>
-        <tr><th scope="row">26</th><td>Apple silicon, Intel</td><td>tested</td><td>not yet tested</td><td>not available</td></tr>
-        <tr><th scope="row">15</th><td>Apple silicon, Intel</td><td>tested</td><td>not yet tested</td><td>not available</td></tr>
-        <tr><th scope="row">14</th><td>Apple silicon</td><td>tested in a virtual machine</td><td>not yet tested</td><td>not available</td></tr>
-        <tr><th scope="row">14</th><td>Intel</td><td>not yet tested</td><td>not yet tested</td><td>not available</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="note">This is an early version, used on one real MacBook so far. Wi-Fi recovery and heat protection have only been tested in simulation. <a href="https://github.com/desmondkr/wakebook/issues">Reports from other models</a> are very welcome.</p>
+    <h2>Tested on</h2>
+    <p class="note">An early version. In everyday use so far on a MacBook Air M1.</p>
+    <dl class="tested">
+      <div><dt>Installation, service and app</dt><dd>macOS 15, 26 and 27, checked for every release. macOS 14 in a virtual machine.</dd></div>
+      <div><dt>Lid closed, in real use</dt><dd>MacBook Air M1 with macOS 27.</dd></div>
+      <div><dt>Charge limit</dt><dd>MacBook Air M1 with macOS 27. It needs macOS 27 and Apple silicon, on other Macs Wakebook hides it.</dd></div>
+    </dl>
+    <details>
+      <summary>What is still open</summary>
+      <ul>
+        <li>Lid closed on other MacBooks and on macOS 14 to 26</li>
+        <li>macOS 14 on Intel</li>
+        <li>Wi-Fi recovery in a real outage and heat protection with a hot battery, both only simulated so far</li>
+      </ul>
+      <p>Does it work on your MacBook? <a href="https://github.com/desmondkr/wakebook/issues">Let us know</a>.</p>
+    </details>
   </div>
 </section>
 <section id="install">
