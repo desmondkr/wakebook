@@ -1,0 +1,117 @@
+:root {
+  --night: #17294d; --sun: #ffc24d; --day: #cfe3f7; --ink: #17294d; --soft: #475878; --link: #1d4fa3;
+  --round: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--round); line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); font-weight: 750; letter-spacing: -.01em; }
+h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+code { font: .92em ui-monospace, Menlo, monospace; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 1; }
+
+.top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; padding-block: 1.25rem; }
+.top a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
+.top a:hover { text-decoration: underline; }
+.top .name { font: 750 1.25rem var(--round); margin-right: auto; }
+
+/* The story: one sticky stage, the texts scroll over it. Without WebGL it is a drawing with text below. */
+.story { background: var(--day); }
+.stage { position: relative; background: var(--day); padding-top: 5rem; }
+.stage canvas, .label { display: none; }
+.scene { display: block; width: min(40rem, 90%); height: auto; margin-inline: auto; }
+.chapter .words { max-width: min(31rem, 43vw); padding-block: 2rem; }
+.chapter p { margin-top: 1.25rem; font-size: 1.1875rem; color: #34486f; }
+.chapter h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -.015em; word-spacing: .05em; }
+.chapter .small { font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+.actions a:not(.button) { color: inherit; }
+.button { display: inline-block; background: var(--night); color: #fff; font-weight: 650; text-decoration: none; padding: .8rem 1.5rem; border-radius: 1.75rem; }
+.button:hover { background: #24407a; }
+
+.gl .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; padding: 0; overflow: hidden; }
+.gl .stage canvas { display: block; width: 100%; height: 100%; }
+.gl .scene { display: none; }
+.gl .chapter { position: relative; z-index: 1; min-height: 150vh; display: grid; align-items: center; }
+.gl .chapter.first { min-height: 100vh; min-height: 100svh; margin-top: -100vh; margin-top: -100lvh; }
+.gl .chapter .words { padding-block: 5rem 2rem; }
+.gl .night .chapter { color: #fff; }
+.gl .night .chapter p { color: #d3ddf0; }
+.gl .night :focus-visible { outline-color: var(--sun); }
+.gl .label { display: block; position: absolute; left: 0; top: 0; color: #fff; font: 650 1.0625rem/1 var(--round); white-space: nowrap; }
+.gl .label::before { content: ""; position: absolute; width: 2.5rem; height: 2px; top: -1px; background: var(--sun); border-radius: 1px; }
+.gl .label { padding-left: 3rem; margin-top: -.5rem; }
+.gl .label::before { left: 0; top: .5rem; }
+
+main section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+/* The app: the three windows lie on a pile and spread out while scrolling. */
+.app { overflow: clip; }
+.app h2 { text-align: center; }
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3.5rem; }
+figure img { display: block; width: 100%; max-width: 350px; height: auto; margin-inline: auto; border-radius: 16px; box-shadow: 0 1px 0 #fff inset, 0 24px 48px -16px rgb(23 41 77 / .38), 0 0 0 1px rgb(23 41 77 / .1); }
+figure { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 1.75rem; align-items: start; position: relative; }
+figure:nth-child(2) { z-index: 1; }
+figcaption { max-width: 350px; margin-inline: auto; }
+figcaption p { margin-top: .4rem; }
+@supports (animation-timeline: view()) {
+  @media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+    .fan { view-timeline: --fan; }
+    .fan img { animation: spread linear both; animation-timeline: --fan; animation-range: entry 15% cover 42%; }
+    .fan figcaption { animation: appear linear both; animation-timeline: --fan; animation-range: cover 34% cover 46%; }
+    figure:nth-child(1) img { --x: 108%; --r: -9deg; }
+    figure:nth-child(3) img { --x: -108%; --r: 9deg; }
+  }
+}
+@keyframes spread { from { transform: translateX(var(--x, 0)) rotate(var(--r, 0deg)) scale(.86); } }
+@keyframes appear { from { opacity: 0; } }
+
+.tint { background: #eef4fb; }
+.table { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 38rem; text-align: left; }
+th, td { padding: .7rem 1rem .7rem 0; vertical-align: top; }
+thead th { color: var(--soft); font-weight: 600; }
+tbody tr { border-top: 1px solid #c9d6e8; }
+.note { margin-top: 1.25rem; max-width: 46rem; color: var(--soft); }
+ol.steps { margin-top: 1.5rem; padding-left: 1.4rem; max-width: 44rem; }
+ol.steps li { padding-left: .5rem; }
+ol.steps li + li { margin-top: .75rem; }
+ol.steps li::marker { font: 750 1.1rem var(--round); }
+.split { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.5rem 3rem; }
+.split h2 { position: sticky; top: 2rem; align-self: start; }
+.split .body > * + * { margin-top: 1rem; }
+.split .body h3 { margin-top: 2rem; }
+.split .body h3:first-child { margin-top: .4rem; }
+.split p { max-width: 38rem; }
+footer { background: var(--night); color: #dbe4f3; padding-block: 2.5rem; }
+footer a { color: #fff; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+footer p { margin-top: 1rem; max-width: 46rem; font-size: .9375rem; }
+footer :focus-visible { outline-color: var(--sun); }
+pre { background: var(--night); color: #fff; padding: 1rem 1.25rem; border-radius: 10px; overflow-x: auto; max-width: 44rem; }
+
+@media (max-width: 52rem) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .fan { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  figure { grid-row: auto; grid-template-rows: auto; }
+  .top { gap: .25rem 1.1rem; font-size: .9375rem; }
+  .top a[href*=github] { display: none; }
+  .chapter .words { max-width: 34rem; }
+  .gl .chapter { align-items: end; }
+  .gl .chapter .words { padding-block: 0 1.75rem; }
+  .gl .chapter:not(.first) .words { padding-bottom: 42vh; }
+  .chapter p { font-size: 1.0625rem; margin-top: .75rem; }
+  h1 { font-size: 2.25rem; }
+  .gl .label { font-size: .8125rem; padding-left: 1.75rem; }
+  .gl .label::before { width: 1.25rem; }
+  .split h2 { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
