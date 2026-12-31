@@ -1,0 +1,30 @@
+name: Compatibility report
+description: Tell us how Wakebook works on your MacBook, also if everything is fine
+title: "Compatibility: "
+body:
+  - type: dropdown
+    id: lid
+    attributes:
+      label: Does the Mac stay awake with the lid closed and no external display?
+      options: ["Yes", "No", "Not tested"]
+    validations:
+      required: true
+  - type: dropdown
+    id: charge
+    attributes:
+      label: Does the charge limit work?
+      options: ["Yes", "No", "Not available on this macOS version", "Not tested"]
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Output of `wakebook diagnose`, or **Copy diagnostics** in the advanced settings. It contains no names, addresses or network names.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

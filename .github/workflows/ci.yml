@@ -1,0 +1,73 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    # macOS machines use up the quota of private repositories, so there they only run on request.
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    timeout-minutes: 15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - run: ./scripts/test.sh
+      - run: swift build -c release
+      - run: ./scripts/smoke-test.sh
+  package:
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    timeout-minutes: 15
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/*.pkg
+          if-no-files-found: error
+  test-package:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-26, macos-26-intel, xcode-27]
+    timeout-minutes: 15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+      - run: ./scripts/smoke-test.sh dist/*.pkg
+  # A tag such as v0.2.1 publishes exactly the package that passed the tests above.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, test-package]
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          test -f "dist/Wakebook-${TAG#v}.pkg"
+          awk -v h="## ${TAG#v}" '$0 == h {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          gh release create "$TAG" dist/*.pkg --verify-tag --title "Wakebook ${TAG#v}" --notes-file notes.md

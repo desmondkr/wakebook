@@ -1,0 +1,12 @@
+{
+  "awakeMode": "closed",
+  "keepDisplayOn": false,
+  "batteryFloor": 20,
+  "batteryGraceMinutes": 30,
+  "chargeMode": "hold",
+  "hold": 50,
+  "low": 40,
+  "high": 60,
+  "heatLimit": 43,
+  "wifiRecovery": true
+}
