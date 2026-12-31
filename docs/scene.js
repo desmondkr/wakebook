@@ -64,11 +64,11 @@ function start() {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
 
-  // Bottom case
+  // Bottom plate, thin and slightly smaller than the case above it
   const silver = 0xc3c9d4;
   const bottom = part('bottom', -1.5);
-  add(bottom, slab(W, D, .098, .16), metal(silver));
-  add(bottom, slab(W - .16, D - .16, .012, .1, .002), metal(0x7f8796, .6), 0, .092);
+  add(bottom, slab(W - .07, D - .07, .03, .13, .01), metal(silver));
+  add(bottom, slab(W - .16, D - .16, .012, .1, .002), metal(0x7f8796, .6), 0, .022);
   for (const x of [-1.3, 1.3]) for (const z of [-.86, .86]) add(bottom, new THREE.CylinderGeometry(.075, .075, .025, 24), metal(0x20242c, .9, 0), x, -.012, z);
 
   // Battery: six cells, half of them full
@@ -106,9 +106,9 @@ function start() {
     const ring = add(wifi, new THREE.TorusGeometry(.26 + i * .17, .018, 8, 48, Math.PI / 2), m, 1.12, .17, -.62); ring.rotation.z = Math.PI / 4; ring.userData.free = true; waves.push(m);
   }
 
-  // Keyboard deck
+  // The case with the keyboard. Closed, it hides battery and board.
   const deck = part('deck', .45);
-  add(deck, slab(W, D, .07, .16), metal(silver), 0, .1);
+  add(deck, slab(W, D, .143, .16, .02), metal(silver), 0, .027);
   add(deck, slab(2.62, .98, .004, .05, .001), metal(0x1a1e27, .8, .1), 0, .1685, -.34);
   const caps = [];
   const row = (z, d, widths) => { const gap = .032, total = widths.reduce((a, b) => a + b, 0), unit = (2.56 - gap * (widths.length - 1)) / total; let x = -1.28;
