@@ -1,38 +1,44 @@
-# Wakebook: MacBook zugeklappt wach halten
+# Wakebook
 
-**Wakebook ist eine kostenlose Open-Source-App für die Menüleiste von macOS. Sie hält ein MacBook mit geschlossenem Deckel wach, ohne externen Bildschirm.** Außerdem hält sie den Akku auf einem Stand wie 50 % und zeigt, was den Fernzugriff unterbrechen könnte. Gedacht für MacBooks, die als Heimserver laufen oder per SSH, Bildschirmfreigabe oder Chrome Remote Desktop erreichbar sein sollen.
+Wakebook ist eine kleine Open-Source-App für die Menüleiste von macOS. Sie hält ein MacBook mit geschlossenem Deckel wach, ohne externen Bildschirm, und kann den Akku auf einem Stand wie 50 % halten. Gedacht ist sie für MacBooks, die zugeklappt am Netzteil laufen, zum Beispiel als Heimserver, und per SSH, Bildschirmfreigabe oder Chrome Remote Desktop erreichbar sein sollen.
 
-**[Webseite](https://desmondkr.github.io/wakebook/de/)** · *[English version](README.md)*
+[Webseite](https://desmondkr.github.io/wakebook/de/) · [English](README.md)
 
 ![Wakebook in der Menüleiste von macOS: Akku bei 50 % mit geschlossenem Deckel, Fernzugriff-Check und erweiterte Einstellungen (englische Oberfläche)](docs/overview.png)
 
-> **Frühe Version.** Im Alltag bisher auf einem MacBook Air M1 mit macOS 27 im Einsatz. Das Ladelimit braucht macOS 27 und einen Apple-Chip. Siehe [was getestet ist](#kompatibilität).
+> [!NOTE]
+> Das ist eine frühe Version. Ich nutze sie jeden Tag, aber nur auf einem MacBook Air M1 mit macOS 27. Das Ladelimit braucht macOS 27 und einen Apple-Chip. Siehe [was getestet ist](#kompatibilität).
 
-## Warum
+## Brauchst du das?
 
-| | macOS allein | Mit Wakebook |
-|---|---|---|
-| Zugeklappt ohne externen Bildschirm | schläft ein | bleibt wach |
-| Ladelimit | [80–100 %](https://support.apple.com/102338), ab macOS 26.4 mit Apple-Chip | 20–95 %, macOS 27 mit Apple-Chip |
-| WLAN bleibt nach einer Störung weg | kein zusätzlicher Neustart | schaltet das WLAN aus und wieder ein |
-| Was würde den Fernzugriff unterbrechen? | auf mehrere Einstellungen verteilt | eine Prüfung |
+Vielleicht nicht. Einiges geht auch ohne Wakebook:
 
-## Funktionen
+- **Nur der Deckel:** `sudo pmset -a disablesleep 1` hält ein zugeklapptes MacBook wach, mit `0` schaltest du es wieder aus. Eine Abschaltung bei leerem oder heißem Akku gibt es dabei nicht, also im Akkubetrieb nicht vergessen.
+- **Nur ein Ladelimit ab 80 %:** Das ist mit Apple-Chip seit macOS 26.4 [eingebaut](https://support.apple.com/102338).
+- **Mehr Möglichkeiten beim Laden:** [batt](https://github.com/charlie0129/batt) und [AlDente](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring) sind darauf spezialisiert und unterstützen mehr macOS-Versionen.
+- **Flexible Regeln zum Wachhalten:** [Amphetamine](https://apps.apple.com/app/amphetamine/id937984704) kann ein MacBook auch zugeklappt wach halten, mit Zeitplänen und Auslösern.
 
-- **Wach mit geschlossenem Deckel.** Schaltet ein anderes Programm den Schlaf wieder ein, korrigiert Wakebook das sofort.
-- **Fernzugriff-Check.** Zeigt, ob der Mac erreichbar bleibt und was Neustart, FileVault oder ein macOS-Update ändern würden.
-- **WLAN-Wiederherstellung.** Startet das WLAN neu, wenn der Mac 3 Minuten offline ist, danach in immer größeren Abständen. Hast du es selbst ausgeschaltet oder läuft der Mac auf Akku, passiert nichts.
-- **Akkustand.** Hält 20–95 % oder pendelt zwischen zwei Werten.
-- **Einmal voll laden.** Kehrt nach dem Abstecken zum eingestellten Wert zurück.
-- **Hitzeschutz.** Pausiert das Laden, wenn der Akku warm wird.
-- **Verlauf.** Akkustand, Stromausfälle, Netzwerkabbrüche und Hitze der letzten 30 Tage, nur auf deinem Mac gespeichert.
-- **Drei Stufen beim Wachhalten.** Auch zugeklappt (Standard), nur bei offenem Deckel oder aus.
-- **Sofort nutzbar.** Die Voreinstellungen halten den Mac am Netzteil erreichbar und den Akku bei 50 %. Alles Weitere steht unter **Erweiterte Einstellungen**, ein Klick stellt die Voreinstellungen wieder her.
-- **Dunkles Display.** Schaltet zugeklappt die Beleuchtung aus, ohne den Mac zu sperren.
-- **27 Sprachen.** Richtet sich nach der Systemsprache.
-- **Diagnose.** Ein Klick kopiert einen Bericht für Fehlermeldungen, ohne Namen, Adressen oder Netzwerknamen.
+Wakebook verbindet die Teile, die ich für einen unbeaufsichtigten Mac gebraucht habe: wach bleiben, ein niedrigeres Ladelimit und eine Prüfung, was den Fernzugriff unterbrechen würde.
 
-Wakebook sendet keine Daten.
+## Was es kann
+
+**Schlaf**
+- Hält den Mac auch zugeklappt wach, nur bei offenem Deckel oder gar nicht.
+- Setzt den Schlafschalter neu, wenn ein anderes Programm ihn ändert.
+- Erlaubt im Akkubetrieb den Schlaf nach 30 Minuten, unter 20 % oder bei sehr warmem Akku. Die Grenzen lassen sich ändern.
+- Schaltet zugeklappt die Beleuchtung aus, ohne den Mac zu sperren.
+
+**Akku** (macOS 27, Apple-Chip)
+- Hält einen Stand von 20 bis 95 % oder pendelt zwischen zwei Werten.
+- Lädt einmal auf 100 % und kehrt dann zu deinem Wert zurück.
+- Pausiert das Laden, wenn der Akku warm wird.
+
+**Fernzugriff**
+- Zeigt, ob der Mac erreichbar bleibt und was Neustart, FileVault oder ein macOS-Update ändern würden.
+- Schaltet das WLAN nach 3 Minuten ohne Verbindung aus und wieder ein, danach in immer größeren Abständen. Hast du es selbst ausgeschaltet oder läuft der Mac auf Akku, passiert nichts.
+- Speichert 30 Tage lang Akkustand, Stromausfälle, Netzwerkabbrüche und Hitze.
+
+Voreingestellt hält Wakebook den Mac zugeklappt wach und den Akku bei 50 %. Es sendet keine Daten, der Verlauf bleibt auf deinem Mac. Die App gibt es in 27 Sprachen.
 
 ## Kompatibilität
 
@@ -55,7 +61,7 @@ Das Ladelimit nutzt eine private Schnittstelle von macOS, die nur mit macOS 27 g
 - macOS 14 auf Intel.
 - WLAN-Wiederherstellung bei einem echten Ausfall und Hitzeschutz bei heißem Akku. Beides ist bisher nur simuliert getestet.
 
-Läuft es auf deinem MacBook? [Sag uns Bescheid](https://github.com/desmondkr/wakebook/issues).
+Wenn du es auf einem anderen MacBook ausprobierst, hilft [ein kurzer Bericht](https://github.com/desmondkr/wakebook/issues), auch wenn es nicht klappt.
 
 </details>
 
@@ -85,33 +91,21 @@ sudo ./scripts/install.sh
 ./scripts/install-app.sh
 ```
 
-## Fragen und Antworten
+## Häufige Fragen
 
-### Wie bleibt mein MacBook zugeklappt an, ohne externen Bildschirm?
+### Warum nicht `caffeinate`?
 
-Installiere Wakebook und lass **Wach halten** auf **Auch zugeklappt**, der Voreinstellung. Am Netzteil läuft der Mac dann mit geschlossenem Deckel weiter. Bildschirm, Tastatur oder Adapter-Attrappe sind nicht nötig.
+`caffeinate` hält einen unbenutzten Mac wach, beim Zuklappen schläft ein MacBook ohne externen Bildschirm aber trotzdem ein. Wakebook nutzt denselben Schalter wie `pmset disablesleep`.
 
-### Warum reicht `caffeinate` nicht?
+### Warum leert sich der Akku, obwohl das Netzteil angeschlossen ist?
 
-`caffeinate` hält einen unbenutzten Mac wach. Beim Zuklappen schläft ein MacBook ohne externen Bildschirm trotzdem ein. Wakebook nutzt stattdessen denselben Schalter wie `pmset disablesleep` und stellt ihn wieder her, wenn ein anderes Programm ihn ändert.
-
-### Kann ich den Akku auf 50 % oder 60 % begrenzen?
-
-Ja, mit macOS 27 und Apple-Chip auf jeden Wert von 20 bis 95 %. Das eingebaute Limit von macOS beginnt bei 80 %.
-
-### Kann ich ein MacBook als Heimserver nutzen?
-
-Ja, genau dafür ist Wakebook gedacht. Lass es am Netzteil und stell es so auf, dass Luft herankommt.
+Liegt der Akku über deinem Wert, lässt macOS den Mac so lange auf Akku laufen, bis der Wert erreicht ist. Danach bleibt er dort.
 
 ### Kann ich FileVault nach einem Neustart aus der Ferne entsperren?
 
 Ja, mit Apple-Chip seit macOS 26, wenn **Entfernte Anmeldung** eingeschaltet ist. Das ist eine Funktion von macOS: per SSH mit deinem Passwort verbinden, die Verbindung endet, und der Mac startet fertig. Nutze von unterwegs ein VPN, statt den SSH-Port ins Internet zu öffnen.
 
-Zugeklappt schläft der Mac ein, während er auf das Passwort wartet. Unser M1 Air mit macOS 27.3.1 wurde am Netzteil durch die SSH-Verbindung geweckt. Der erste Versuch kann zu lange dauern, dann hilft ein zweiter. Getestet haben wir das einmal nach rund einer Minute Schlaf, nicht nach Stunden.
-
-### Sammelt Wakebook Daten?
-
-Nein. Der Verlauf bleibt 30 Tage auf deinem Mac.
+Zugeklappt schläft der Mac ein, während er auf das Passwort wartet. Mein M1 Air mit macOS 27.3.1 wurde am Netzteil durch die SSH-Verbindung geweckt. Der erste Versuch kann zu lange dauern, dann hilft ein zweiter. Getestet habe ich das einmal nach rund einer Minute Schlaf, nicht nach Stunden.
 
 ## Sicherheit
 
